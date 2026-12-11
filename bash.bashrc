@@ -24,9 +24,11 @@ if (($EUID != 0)); then
 	fastfetch
 	alias help="echo 'You should try to do it yourself!'"
 	alias sudo="echo 'Say the magic word!'"
-	alias please="\sudo "
+	alias please='\sudo '
 	alias update="pacman -Syu"
-	alias sorry='\sudo !!'
+	sorry() {
+		\sudo bash -c "$(fc -ln -1)"
+	}
 	alias goodbye="echo 'Have a great day, sweetie!'; sleep 1; \exit"
 	alias reboot="echo 'Nap Time! Everyone heads down on the desk!'; sleep 1; \reboot"
 	alias shutdown="echo 'Schools out! Everybody go home!'; sleep 1; \shutdown"
