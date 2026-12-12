@@ -1,6 +1,7 @@
 #
 # /etc/bash.bashrc
 #
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
@@ -26,7 +27,9 @@ if (($EUID != 0)); then
 	alias please='\sudo '
 	alias update="pacman -Syu"
 	sorry() {
-		\sudo bash -c "$(fc -ln -1)"
+		local last_cmd
+		last_cmd=$(fc -ln -1 | sed -e 's/^[[:space:]]*//' -e 's/^sudo[[:space:]]*//')
+		\sudo bash -c "$last_cmd"
 	}
 	alias goodbye="echo 'Have a great day, sweetie!'; sleep 1; \exit"
 	alias reboot="echo 'Nap Time! Everyone heads down on the desk!'; sleep 1; \reboot"
