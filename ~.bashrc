@@ -69,3 +69,4 @@ kill() {
 	shutdown      - School's out (powers off the machine)
 	EOF
 	}
+fi
